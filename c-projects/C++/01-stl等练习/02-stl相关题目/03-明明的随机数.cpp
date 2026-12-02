@@ -3,29 +3,30 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main()
+int main() 
 {
-	ios::sync_with_stdio(false);
-	cin.tie(0);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-	int n;
-	cin >> n;
-	vector<int> a(n);
-	for(int i=0; i<n; ++i) 
+    int n;
+    cin >> n;
+
+    set<int> s;
+    for (int i = 0; i < n; ++i)
 	{
-		cin >> a[i];
-	}
-		
-	sort(a.begin(),a.end());
-	a.erase(unique(a.begin(),a.end()),a.end());
-	
-	
-	cout << a.size() <<'\n';
-	
-	for(int i=0; i<a.size(); ++i)
+        int x;
+        cin >> x;
+        s.insert(x);//重复的会自动忽略
+    }
+
+    cout << s.size() << '\n';//去重后的个数
+
+    for (int x : s)
+	//set 遍历就是从小到大
 	{
-		cout << a[i] << ' ';
-	}
-	cout << '\n';
-	return 0;
+        cout << x << ' ';
+    }
+    cout << '\n';
+
+    return 0;
 }
