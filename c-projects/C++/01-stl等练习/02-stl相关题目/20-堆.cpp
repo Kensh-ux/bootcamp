@@ -2,28 +2,36 @@
 
 #include <bits/stdc++.h>
 using namespace std;
-
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    cin.tie(0);
 
     int n;
     cin >> n;
 
-    priority_queue<int, vector<int>, greater<int>> pq;
+    priority_queue<int,vector<int>,greater<int>> d;
 
-    while (n--) {
+    for(int i=0; i<n; ++i)
+    {
         int op;
         cin >> op;
-
-        if (op == 1) {
+        if(op == 1)
+        {
             int x;
             cin >> x;
-            pq.push(x);
-        } else if (op == 2) {
-            cout << pq.top() << '\n';
-        } else {
-            if (!pq.empty()) pq.pop();
+            d.push(x);
+        }
+        else if(op == 2)
+        {
+            int d_min = d.top(); 
+            cout << d_min << '\n';
+            //这里可以直接用top取出值，先x在取数发生在之后要pop
+            //cout << d.pop() << '\n';
+        }
+        else if(op == 3 && !d.empty())
+        {
+            d.pop();
         }
     }
     return 0;
